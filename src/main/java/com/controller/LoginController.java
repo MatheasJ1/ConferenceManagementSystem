@@ -73,4 +73,8 @@ public class LoginController {
 		
 		
 	}
+	@FXML
+	private void switchLanguage() throws IOException {
+	    ConferenceManagementApp.toggleLanguage("login.fxml");
+	}
 }

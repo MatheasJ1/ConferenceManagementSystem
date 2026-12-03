@@ -94,4 +94,9 @@ public class ConferenceService {
             throw new IllegalArgumentException("The end date and time must be after the start date and time.");
         }
     }
+
+	public Integer getConfirmedCount(int id) throws SQLException {
+		// TODO Auto-generated method stub
+		return conferenceDAO.countConfirmedRegistrations(id);
+	}
 }

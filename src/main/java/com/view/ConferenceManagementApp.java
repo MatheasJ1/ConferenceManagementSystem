@@ -22,9 +22,22 @@ import java.util.ResourceBundle;
 
 public class ConferenceManagementApp extends Application {
 	private static Stage mainStage;
+	private static Locale language = Locale.CANADA;
+
+	public static ResourceBundle messages() {
+	    return ResourceBundle.getBundle("translations.messages", language);
+	}
+
+	public static void toggleLanguage(String currentPage) throws IOException {
+	    language = Locale.CANADA.equals(language)
+	        ? Locale.CANADA_FRENCH
+	        : Locale.CANADA;
+
+	    switchPage(currentPage);
+	}
     @Override
     public void start(Stage stage) {
-    	FXMLLoader loader = new FXMLLoader(getClass().getResource("/createAccount.fxml"));
+    	FXMLLoader loader = localizedLoader("/createAccount.fxml");
     	try {
     		mainStage = stage;
 			Scene scene = new Scene(loader.load());
@@ -45,22 +58,34 @@ public class ConferenceManagementApp extends Application {
     	switchPage("adminLogin.fxml");
     }
     public static void switchPage(String file) throws IOException {
-    	FXMLLoader loader = new FXMLLoader(ConferenceManagementApp.class.getResource("/" + file));
+    	FXMLLoader loader = new FXMLLoader(
+    		    ConferenceManagementApp.class.getResource("/" + file),
+    		    messages()
+    		);
+    	
     	mainStage.setScene(new Scene(loader.load()));
     	mainStage.show();
     }
     public static void showConferenceManagement(User user) {
-    	
-        User developmentAdmin = new User(1, "Development Administrator", "admin@example.com", 30, Role.ADMIN);
-        ResourceBundle bundle = ResourceBundle.getBundle("translations.messages", Locale.CANADA);
-        ConferenceController controller = new ConferenceController(new ConferenceService(), developmentAdmin);
-        ConferenceManagementView view = new ConferenceManagementView(controller, bundle);
+        if (user == null || user.getRole() != Role.ADMIN) {
+            throw new SecurityException("Administrator access is required.");
+        }
+
+        ResourceBundle bundle =
+            messages();
+
+        ConferenceController controller =
+            new ConferenceController(new ConferenceService(), user);
+
+        ConferenceManagementView view =
+            new ConferenceManagementView(controller, bundle, user);
+
         mainStage.setTitle(bundle.getString("conference.management"));
         mainStage.setScene(new Scene(view.build(), 1050, 650));
         mainStage.show();
     }
     public static void showParticipantDashboard(User user) throws IOException{
-    	FXMLLoader loader = new FXMLLoader(ConferenceManagementApp.class.getResource("/participantDashboard.fxml"));
+    	FXMLLoader loader = localizedLoader("/participantDashboard.fxml");
     	Scene scene = new Scene(loader.load());
     	ParticipantDashboardController controller = loader.getController();
     	controller.setUser(user);
@@ -71,9 +96,8 @@ public class ConferenceManagementApp extends Application {
     public static void showConferenceDetails(User user,
             Conference conference) throws IOException {
 
-        FXMLLoader loader = new FXMLLoader(
-            ConferenceManagementApp.class.getResource(
-                "/ConferenceDetails.fxml"));
+        FXMLLoader loader = localizedLoader(
+                "/ConferenceDetails.fxml");
 
         Scene scene = new Scene(loader.load(), 1050, 650);
 
@@ -89,9 +113,8 @@ public class ConferenceManagementApp extends Application {
     public static void showMyRegistrations(User user)
             throws IOException, SQLException {
 
-        FXMLLoader loader = new FXMLLoader(
-            ConferenceManagementApp.class.getResource(
-                "/myRegistrations.fxml"));
+        FXMLLoader loader = localizedLoader(
+                "/registrations.fxml");
 
         Scene scene = new Scene(loader.load(), 1050, 650);
 
@@ -103,9 +126,14 @@ public class ConferenceManagementApp extends Application {
         mainStage.setScene(scene);
         mainStage.show();
     }
+    private static FXMLLoader localizedLoader(String path) {
+        return new FXMLLoader(ConferenceManagementApp.class.getResource(path), messages());
+    }
     
 
     public static void main(String[] args) {
         launch(args);
     }
+
+	
 }

@@ -112,4 +112,8 @@ public class CreateAccountController {
 		
 		
 	}
+	@FXML
+	private void switchLanguage() throws IOException {
+	    ConferenceManagementApp.toggleLanguage("createAccount.fxml");
+	}
 }

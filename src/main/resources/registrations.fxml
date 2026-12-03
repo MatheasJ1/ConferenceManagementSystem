@@ -15,7 +15,7 @@
    <top>
       <HBox alignment="CENTER_LEFT" prefHeight="75.0" prefWidth="587.0" spacing="15.0" style="-fx-background-color: #14263F;" BorderPane.alignment="CENTER_LEFT">
          <children>
-            <Label style="-fx-text-fill: white; -fx-font-size: 22px; -fx-font-weight: bold;" text="Conference management System" />
+            <Label style="-fx-text-fill: white; -fx-font-size: 22px; -fx-font-weight: bold;" text="%c.title" />
             <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
             <Label fx:id="welcomeLabel" alignment="CENTER_RIGHT" prefHeight="75.0" style="-fx-text-fill: white; -fx-font-size: 15px;" />
          </children>
@@ -27,10 +27,10 @@
    <left>
       <VBox alignment="TOP_CENTER" prefHeight="494.0" prefWidth="210.0" spacing="15.0" style="-fx-background-color: #1E3552;" BorderPane.alignment="TOP_CENTER">
          <children>
-            <Button fx:id="browseButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goBack" prefHeight="40.0" style="-fx-background-color: #365C88; -fx-text-fill: white; -fx-background-radius: 6; -fx-font-size: 13px; -fx-cursor: hand;" text="Browse Conferences" />
-            <Button fx:id="myRegistrationsButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#myRegistrations" prefHeight="40.0" style="-fx-background-color: #365C88; -fx-text-fill: white; -fx-background-radius: 6; -fx-font-size: 13px; -fx-cursor: hand;" text="My registrations" />
+            <Button fx:id="browseButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goBack" prefHeight="40.0" style="-fx-background-color: #365C88; -fx-text-fill: white; -fx-background-radius: 6; -fx-font-size: 13px; -fx-cursor: hand;" text="%c.browse" />
+            <Button fx:id="myRegistrationsButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#refresh" prefHeight="40.0" style="-fx-background-color: #365C88; -fx-text-fill: white; -fx-background-radius: 6; -fx-font-size: 13px; -fx-cursor: hand;" text="%c.my" />
             <Region prefHeight="384.0" prefWidth="180.0" />
-            <Button fx:id="logoutButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#logout" prefHeight="40.0" style="-fx-background-color: red; -fx-text-fill: white; -fx-background-radius: 6; -fx-font-size: 13px; -fx-cursor: hand;" text="Log out" />
+            <Button fx:id="logoutButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#logout" prefHeight="40.0" style="-fx-background-color: red; -fx-text-fill: white; -fx-background-radius: 6; -fx-font-size: 13px; -fx-cursor: hand;" text="%c.logout" />
          </children>
          <padding>
             <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
@@ -40,8 +40,8 @@
    <center>
       <VBox prefHeight="200.0" prefWidth="100.0" spacing="15.0" BorderPane.alignment="CENTER">
          <children>
-            <Label style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #14263F;" text="My Registrations" />
-            <Label text="View and Manage your conference registrations" />
+            <Label style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #14263F;" text="%c.my" />
+            <Label text="%c.vm" />
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="840.0" spacing="15.0">
                <padding>
                   <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
@@ -49,7 +49,7 @@
                <children>
                   <VBox maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: white; -fx-background-radius: 8; -fx-border-color: #CBD5E1; -fx-border-radius: 8; -fx-padding: 15; -fx-spacing: 8;" HBox.hgrow="ALWAYS">
                      <children>
-                        <Label style="-fx-font-size: 13px; -fx-text-fill: #64748B;" text="Total Registrations" />
+                        <Label style="-fx-font-size: 13px; -fx-text-fill: #64748B;" text="Total" />
                         <Label fx:id="totalLabel" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #14263F;" text="Label" />
                      </children>
                   </VBox>
@@ -76,16 +76,16 @@
             <TableView fx:id="registrationTable" prefHeight="279.0" prefWidth="800.0" VBox.vgrow="ALWAYS">
               <columns>
                 <TableColumn fx:id="titleColumn" prefWidth="220.0" text="Conference" />
-                <TableColumn fx:id="startColumn" minWidth="0.0" prefWidth="150.0" text="Start Date" />
-                  <TableColumn fx:id="locationColumn" prefWidth="140.0" text="Location" />
-                  <TableColumn fx:id="registeredColumn" prefWidth="150.0" text="Registered On" />
+                <TableColumn fx:id="startColumn" minWidth="0.0" prefWidth="150.0" text="%c.start" />
+                  <TableColumn fx:id="locationColumn" prefWidth="140.0" text="%c.location" />
+                  <TableColumn fx:id="registeredColumn" prefWidth="150.0" text="%c.regiOn" />
                   <TableColumn fx:id="statusColumn" prefWidth="130.0" text="Status" />
               </columns>
             </TableView>
             <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="12.0">
                <children>
-                  <Button fx:id="cancelButton" mnemonicParsing="false" onAction="#cancelRegistration" prefHeight="40.0" prefWidth="210.0" style="-fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-color: red; -fx-background-radius: 6; -fx-cursor: hand; pad: 10 20;" text="Cancel Registration" HBox.hgrow="ALWAYS" />
-                  <Button fx:id="viewButton" mnemonicParsing="false" onAction="#viewDetails" prefHeight="40.0" prefWidth="210.0" style="-fx-text-fill: #14263F; -fx-border-color: #14263F; -fx-border-radius: 6; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-color: white; -fx-background-radius: 6; -fx-cursor: hand; -fx-padding: 10 20;" text="View Details" HBox.hgrow="ALWAYS" />
+                  <Button fx:id="cancelButton" mnemonicParsing="false" onAction="#cancelRegistration" prefHeight="40.0" prefWidth="210.0" style="-fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-color: red; -fx-background-radius: 6; -fx-cursor: hand; pad: 10 20;" text="%c.creg" HBox.hgrow="ALWAYS" />
+                  <Button fx:id="viewButton" mnemonicParsing="false" onAction="#viewDetails" prefHeight="40.0" prefWidth="210.0" style="-fx-text-fill: #14263F; -fx-border-color: #14263F; -fx-border-radius: 6; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-color: white; -fx-background-radius: 6; -fx-cursor: hand; -fx-padding: 10 20;" text="%c.view" HBox.hgrow="ALWAYS" />
                </children>
                <padding>
                   <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />

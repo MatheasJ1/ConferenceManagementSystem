@@ -5,46 +5,52 @@
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" stylesheets="@auth.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controller.LoginController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="445.0" prefWidth="831.0" stylesheets="@auth.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controller.LoginController">
    <children>
-      <Label alignment="CENTER" layoutX="166.0" layoutY="79.0" prefHeight="46.0" prefWidth="257.0" text="LOGIN PAGE">
-         <font>
-            <Font name="Segoe UI Black" size="31.0" />
-         </font>
-      </Label>
-      <TextField fx:id="emailField" layoutX="208.0" layoutY="144.0" prefHeight="25.0" prefWidth="184.0" promptText="Please enter you e-mail address" />
-      <Button fx:id="loginButton" layoutX="208.0" layoutY="224.0" mnemonicParsing="false" onAction="#login" prefHeight="25.0" prefWidth="90.0" text="Login" />
-      <Button fx:id="exitButton" layoutX="301.0" layoutY="224.0" mnemonicParsing="false" onAction="#exitApp" prefHeight="25.0" prefWidth="90.0" text="Exit" />
-      <Button fx:id="signUpButton" layoutX="315.0" layoutY="254.0" mnemonicParsing="false" onAction="#goToCreateAccount" prefHeight="25.0" prefWidth="107.0" text="Sign-Up" />
-      <Label layoutX="123.0" layoutY="258.0" text="Don't have an account? Sign up!">
-         <font>
-            <Font name="Segoe UI Black" size="12.0" />
-         </font>
-      </Label>
-      <Label layoutX="158.0" layoutY="148.0" text="E-mail:">
-         <font>
-            <Font name="Segoe UI Black" size="12.0" />
-         </font>
-      </Label>
-      <Label layoutX="139.0" layoutY="192.0" text="Password:">
-         <font>
-            <Font name="Segoe UI Black" size="12.0" />
-         </font>
-      </Label>
-      <PasswordField fx:id="passwordField" layoutX="208.0" layoutY="188.0" prefHeight="25.0" prefWidth="184.0" promptText="Please enter your password" />
-      <Label alignment="CENTER" layoutX="-9.0" layoutY="4.0" prefHeight="46.0" prefWidth="609.0" text="CONFERENCE MANAGEMENT SYSTEM">
-         <font>
-            <Font name="Segoe UI Black" size="31.0" />
-         </font>
-      </Label>
-      <Label fx:id="messageLabel" layoutX="75.0" layoutY="349.0" prefHeight="25.0" prefWidth="444.0" />
-      <Label layoutX="125.0" layoutY="298.0" text="Are you an Admin? Log in here:">
-         <font>
-            <Font name="Segoe UI Black" size="12.0" />
-         </font>
-      </Label>
-      <Button fx:id="adminLoginButton" layoutX="316.0" layoutY="294.0" mnemonicParsing="false" onAction="#goToAdminLogin" text="Log in as Admin" />
+      <VBox alignment="TOP_CENTER" fillWidth="false" layoutX="11.0" layoutY="25.0" prefHeight="200.0" prefWidth="100.0" spacing="6.0" AnchorPane.leftAnchor="11.0" AnchorPane.rightAnchor="21.0" AnchorPane.topAnchor="25.0">
+         <children>
+            <Label alignment="CENTER" prefHeight="46.0" prefWidth="609.0" text="%login.title">
+               <font>
+                  <Font name="Segoe UI Black" size="27.0" />
+               </font>
+            </Label>
+            <Label alignment="CENTER" prefHeight="46.0" prefWidth="257.0" text="%login.subtitle">
+               <font>
+                  <Font name="Segoe UI Black" size="31.0" />
+               </font>
+            </Label>
+            <Label text="%login.emailLabel">
+               <font>
+                  <Font name="Segoe UI Black" size="12.0" />
+               </font>
+            </Label>
+            <TextField fx:id="emailField" prefHeight="27.0" prefWidth="280.0" promptText="%login.emailPrompt" />
+            <Label text="%login.passwordLabel">
+               <font>
+                  <Font name="Segoe UI Black" size="12.0" />
+               </font>
+            </Label>
+            <PasswordField fx:id="passwordField" prefHeight="27.0" prefWidth="280.0" promptText="%login.passwordPrompt" />
+            <Button fx:id="loginButton" mnemonicParsing="false" onAction="#login" prefHeight="25.0" prefWidth="142.0" text="%login.submit" />
+            <Button fx:id="exitButton" mnemonicParsing="false" onAction="#exitApp" prefHeight="25.0" prefWidth="90.0" text="%login.exit" />
+            <Label text="%login.signupLabel">
+               <font>
+                  <Font name="Segoe UI Black" size="12.0" />
+               </font>
+            </Label>
+            <Button fx:id="signUpButton" mnemonicParsing="false" onAction="#goToCreateAccount" prefHeight="25.0" prefWidth="200.0" text="%login.signupButton" />
+            <Label text="%login.adminLabel">
+               <font>
+                  <Font name="Segoe UI Black" size="12.0" />
+               </font>
+            </Label>
+            <Button fx:id="adminLoginButton" mnemonicParsing="false" onAction="#goToAdminLogin" prefHeight="25.0" prefWidth="200.0" text="%login.adminButton" />
+            <Button fx:id="switchButton" mnemonicParsing="false" onAction="#switchLanguage" text="%login.switchLanguage" />
+            <Label fx:id="messageLabel" prefHeight="25.0" prefWidth="444.0" />
+         </children>
+      </VBox>
    </children>
 </AnchorPane>

@@ -4,7 +4,9 @@ import java.io.IOException;
 import java.sql.SQLException;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.logging.Logger;
 
 import com.entity.Conference;
@@ -28,6 +30,7 @@ import javafx.scene.control.TableView;
 public class RegistrationsController {
 	private static final Logger LOGGER = Logger.getLogger(RegistrationsController.class.getName());
 	private User currentUser;
+	private final Map<Integer, Registration> registrationsByConference = new HashMap<>();
 	@FXML
 	private Button browseButton;
 	@FXML
@@ -150,6 +153,7 @@ public class RegistrationsController {
 	        registrationDAO.getRegistrationsByUser(currentUser.getUserId());
 
 	    List<Conference> conferences = new ArrayList<>();
+	    registrationsByConference.clear();
 
 	    for (Registration registration : registrations) {
 
@@ -157,6 +161,7 @@ public class RegistrationsController {
 	            conferenceDAO.getConferenceById(registration.getConfId());
 
 	        if (conference != null) {
+	        	registrationsByConference.put(conference.getConferenceId(), registration);
 	            conferences.add(conference);
 	        }
 	    }
@@ -205,6 +210,12 @@ public class RegistrationsController {
 
 	    registrationTable.setColumnResizePolicy(
 	        TableView.CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS
+	        
 	    );
+	    statusColumn.setCellValueFactory(cell -> {
+	        Registration registration =
+	            registrationsByConference.get(cell.getValue().getConferenceId());
+	        return new SimpleStringProperty(registration == null ? "" : registration.getStatus());
+	    });
 	}
 }

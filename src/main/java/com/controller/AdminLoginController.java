@@ -31,7 +31,7 @@ public class AdminLoginController {
 	public void adminLogin() {
 		System.out.println("Button clicked.");
 		String email = emailField.getText().trim();
-		String password = passwordField.getText().trim();
+		String password = passwordField.getText();
 		
 		messageLabel.setText("");
 		
@@ -42,19 +42,19 @@ public class AdminLoginController {
 		UserDAO userDAO = new UserDAO();
 		try {
 			User user = userDAO.getUserByEmail(email);
-			if(user== null) {
+			if(user== null || user.getRole() != Role.ADMIN) {
 				messageLabel.setText("Invalid administrator credentials.");
+				return;
+			}
 				String hashedPassword = userDAO.getPasswordHash(user.getUserId());
 				if(hashedPassword == null || !BCrypt.checkpw(password, hashedPassword)) {
 					messageLabel.setText("Invalid administrator credentials.");
 					return;
 				}
-				if(user.getRole() != Role.ADMIN) {
-					messageLabel.setText("Access denied. Administrators only.");
-				}
+				
 				messageLabel.setText("Login successful!");
 				ConferenceManagementApp.showConferenceManagement(user);
-			}
+			
 		} catch (SQLException e) {
 			
 			LOGGER.log(Level.SEVERE, "Failed to login.", e);

@@ -5,33 +5,38 @@
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" stylesheets="@auth.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controller.CreateAccountController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="488.0" prefWidth="600.0" stylesheets="@auth.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controller.CreateAccountController">
    <children>
-      <Label layoutY="-1.0" prefHeight="58.0" prefWidth="600.0" text="CONFERENCE MANAGEMENT SYSTEM">
-         <font>
-            <Font name="Segoe UI Black" size="32.0" />
-         </font>
-      </Label>
-      <Label layoutX="214.0" layoutY="57.0" text="CREATE ACCOUNT">
-         <font>
-            <Font name="Segoe UI Black" size="19.0" />
-         </font>
-      </Label>
-      <Label layoutX="159.0" layoutY="117.0" text="Full Name:" />
-      <Label layoutX="175.0" layoutY="156.0" text="E-mail:" />
-      <Label layoutX="181.0" layoutY="201.0" text="Age:" />
-      <Label layoutX="159.0" layoutY="240.0" text="Password: " />
-      <PasswordField fx:id="passwordField" layoutX="226.0" layoutY="236.0" />
-      <TextField fx:id="fullNameField" layoutX="226.0" layoutY="113.0" />
-      <TextField fx:id="emailField" layoutX="226.0" layoutY="152.0" />
-      <TextField fx:id="ageField" layoutX="226.0" layoutY="197.0" />
-      <Button fx:id="createAccountButton" layoutX="177.0" layoutY="274.0" mnemonicParsing="false" onAction="#createAccount" style="-fx-background-color: green;" text="Create Account" />
-      <Button fx:id="loginButton" layoutX="302.0" layoutY="274.0" mnemonicParsing="false" onAction="#goToLogin" text="Go to login" />
-      <Button fx:id="exitButton" layoutX="229.0" layoutY="342.0" mnemonicParsing="false" onAction="#exitApp" prefHeight="25.0" prefWidth="117.0" style="-fx-background-color: red;" text="Exit" />
-      <Label layoutX="145.0" layoutY="310.0" text="Are you an Admin? Log in here:" />
-      <Button fx:id="adminLoginButton" layoutX="323.0" layoutY="306.0" mnemonicParsing="false" onAction="#goToAdminLogin" text="Log In as Admin" />
-      <Label fx:id="messageLabel" layoutX="279.0" layoutY="378.0" />
+      <VBox alignment="TOP_CENTER" layoutX="109.0" layoutY="65.0" prefHeight="200.0" prefWidth="100.0" spacing="6.0" AnchorPane.leftAnchor="16.0" AnchorPane.rightAnchor="16.0" AnchorPane.topAnchor="16.0">
+         <children>
+            <Label prefHeight="58.0" prefWidth="600.0" text="%c.title">
+               <font>
+                  <Font name="Segoe UI Black" size="26.0" />
+               </font>
+            </Label>
+            <Label text="%c.subtitle">
+               <font>
+                  <Font name="Segoe UI Black" size="19.0" />
+               </font>
+            </Label>
+            <Label text="%c.name" />
+            <TextField fx:id="fullNameField" />
+            <Label text="%c.email" />
+            <TextField fx:id="emailField" />
+            <Label text="%c.age" />
+            <TextField fx:id="ageField" />
+            <Label text="%c.password" />
+            <PasswordField fx:id="passwordField" />
+            <Button fx:id="createAccountButton" mnemonicParsing="false" onAction="#createAccount" style="-fx-background-color: green;" text="%c.create" />
+            <Button fx:id="loginButton" mnemonicParsing="false" onAction="#goToLogin" text="%c.login" />
+            <Label text="%c.label" />
+            <Button fx:id="adminLoginButton" mnemonicParsing="false" onAction="#goToAdminLogin" text="%c.button" />
+            <Button fx:id="exitButton" mnemonicParsing="false" onAction="#exitApp" prefHeight="25.0" prefWidth="117.0" style="-fx-background-color: red;" text="%c.exit" />
+            <Label fx:id="messageLabel" />
+         </children>
+      </VBox>
    </children>
 </AnchorPane>

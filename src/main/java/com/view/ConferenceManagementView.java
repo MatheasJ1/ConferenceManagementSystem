@@ -1,6 +1,7 @@
 package com.view;
 
 import com.controller.ConferenceController;
+import com.entity.User;
 import com.entity.Conference;
 import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
@@ -9,20 +10,24 @@ import javafx.scene.control.*;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+
+import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
 public class ConferenceManagementView {
+	private final User admin;
     private final ConferenceController controller;
     private final ResourceBundle messages;
     private final TableView<Conference> table = new TableView<>();
     private final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 
-    public ConferenceManagementView(ConferenceController controller, ResourceBundle messages) {
+    public ConferenceManagementView(ConferenceController controller, ResourceBundle messages,User admin) {
         this.controller = controller;
         this.messages = messages;
+        this.admin =admin;
     }
 
     public Parent build() {
@@ -52,7 +57,21 @@ public class ConferenceManagementView {
         delete.setOnAction(e -> deleteSelected());
         refresh.setOnAction(e -> refresh());
 
-        HBox actions = new HBox(10, add, edit, delete, refresh);
+        Button backToLogin = new Button("Back to Login");
+        backToLogin.setOnAction(event -> {
+            try {
+                ConferenceManagementApp.showLogin();
+            } catch (IOException e) {
+                alert("Could not open the login screen.");
+            }
+        });
+
+        Button reports = new Button("Reports");
+        reports.setOnAction(event ->
+            new AdminReportsView().show(reports.getScene().getWindow(), admin)
+        );
+
+        HBox actions = new HBox(10, add, edit, delete, refresh, reports, backToLogin);
         actions.setPadding(new Insets(10));
         BorderPane pane = new BorderPane(table);
         pane.setTop(new VBox(new Label(messages.getString("conference.management")), actions));
