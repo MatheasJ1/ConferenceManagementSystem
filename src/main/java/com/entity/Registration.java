@@ -38,6 +38,10 @@ public void setRegistrationState(String status, Integer waitPos) {
 		if(waitPos == null || waitPos <=0) {
 			throw new IllegalArgumentException("Waiting position must be positive.");
 		}
+	} else if ("CANCELLED".equals(status)) {
+        if (waitPos != null) {
+            throw new IllegalArgumentException("Cancelled registrations cannot have a waiting position.");
+        }
 	} else {
 		throw new IllegalArgumentException("Invalid registration status.");
 	}

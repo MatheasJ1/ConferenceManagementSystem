@@ -45,7 +45,7 @@
             <HBox prefHeight="69.0" prefWidth="840.0" spacing="15.0">
                <children>
                   <TextField fx:id="searchField" prefHeight="35.0" prefWidth="733.0" promptText="%c.search" style="-fx-background-color: white; -fx-background-radius: 6; -fx-border-color: #CBD5E1; -fx-border-radius: 6; -fx-padding: 10; -fx-font-size: 13px;" HBox.hgrow="ALWAYS" />
-                  <Button fx:id="searchButton" mnemonicParsing="false" prefHeight="41.0" prefWidth="113.0" style="-fx-background-color: #14263F; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;" text="%c.searchPrompt" />
+                  <Button fx:id="searchButton" mnemonicParsing="false" onAction="#search" prefHeight="41.0" prefWidth="113.0" style="-fx-background-color: #14263F; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;" text="%c.searchPrompt" />
                </children>
                <padding>
                   <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />

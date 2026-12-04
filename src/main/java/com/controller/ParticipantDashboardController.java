@@ -5,14 +5,15 @@ import java.util.List;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import java.util.Locale;
+import java.util.stream.Collectors;
 
 import com.entity.Conference;
-import com.entity.Registration;
 import com.entity.User;
 import com.service.ConferenceService;
+import com.service.ConferenceRegistrationService;
 import com.view.ConferenceManagementApp;
 
-import DAO.RegistrationDAO;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -30,6 +31,7 @@ import java.time.format.DateTimeFormatter;
 
 public class ParticipantDashboardController {
 	private User currentUser;
+	private final Map<Integer, Integer> confirmedCounts = new HashMap<>();
 	private static final Logger LOGGER = Logger.getLogger(ParticipantDashboardController.class.getName());
 	@FXML
 	private Label welcomeLabel;
@@ -85,7 +87,7 @@ public class ParticipantDashboardController {
     ConferenceService conferenceService = new ConferenceService();
     List<Conference> conferences = conferenceService.getAllConferences();
 
-    Map<Integer, Integer> confirmedCounts = new HashMap<>();
+    confirmedCounts.clear();
     for (Conference conference : conferences) {
         int id = conference.getConferenceId();
         confirmedCounts.put(id, conferenceService.getConfirmedCount(id));
@@ -128,6 +130,20 @@ public class ParticipantDashboardController {
 	    ConferenceManagementApp.showMyRegistrations(currentUser);
 	}
 	@FXML
+	private void search() throws SQLException {
+	    String query = searchField.getText() == null ? "" : searchField.getText().trim().toLowerCase(Locale.ROOT);
+	    List<Conference> conferences = new ConferenceService().getAllConferences();
+	    if (!query.isEmpty()) {
+	        conferences = conferences.stream()
+	            .filter(c -> c.getTitle().toLowerCase(Locale.ROOT).contains(query)
+	                || c.getLocation().toLowerCase(Locale.ROOT).contains(query)
+	                || c.getDescription().toLowerCase(Locale.ROOT).contains(query))
+	            .collect(Collectors.toList());
+	    }
+	    conferenceTable.setItems(FXCollections.observableArrayList(conferences));
+	}
+
+	@FXML
 	private void registerForConference() {
 	    Conference selected = conferenceTable.getSelectionModel().getSelectedItem();
 
@@ -138,28 +154,20 @@ public class ParticipantDashboardController {
 	    }
 
 	    try {
-	        Registration registration = new RegistrationDAO().registerOrWaitlist(
-	            currentUser.getUserId(), selected.getConferenceId()
-	        );
-
-	        if (registration == null) {
-	            new Alert(Alert.AlertType.WARNING,
-	                "The conference is unavailable, already on your list, "
-	                    + "or overlaps a confirmed booking.").showAndWait();
-	            return;
-	        }
-
-	        String message = "Registered for " + selected.getTitle() + ".";
-	        if ("WAITLISTED".equals(registration.getStatus())) {
-	            message = "Added to the waiting list for " + selected.getTitle()
-	                + ". Queue position: " + registration.getWaitPos() + ".";
-	        }
-
-	        new Alert(Alert.AlertType.INFORMATION, message).showAndWait();
-	    } catch (SQLException e) {
-	        LOGGER.log(Level.SEVERE, "Could not save registration", e);
-	        new Alert(Alert.AlertType.ERROR, "Could not save registration.").showAndWait();
-	    }
+            String status = new ConferenceRegistrationService().register(
+                currentUser.getUserId(), selected.getConferenceId());
+            String message = "Registered for " + selected.getTitle() + ".";
+            if ("WAITLISTED".equals(status)) {
+                message = "Added to the waiting list for " + selected.getTitle() + ".";
+            }
+            confirmedCounts.put(selected.getConferenceId(),
+                new ConferenceService().getConfirmedCount(selected.getConferenceId()));
+            conferenceTable.refresh();
+            new Alert(Alert.AlertType.INFORMATION, message).showAndWait();
+        } catch (SQLException | RuntimeException e) {
+            LOGGER.log(Level.SEVERE, "Could not save registration", e);
+            new Alert(Alert.AlertType.WARNING, e.getMessage()).showAndWait();
+        }
 	}
 	
 	

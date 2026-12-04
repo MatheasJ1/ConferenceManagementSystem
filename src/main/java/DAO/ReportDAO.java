@@ -32,7 +32,7 @@ public class ReportDAO {
         REGISTRATIONS("Participant Registration Report", """
             SELECT c.title, c.start_datetime, c.end_datetime, r.status, r.wait_position
             FROM registrations r JOIN conferences c ON c.conference_id = r.conference_id
-            WHERE r.user_id = ? AND r.status IN ('CONFIRMED', 'WAITLISTED')
+            WHERE r.user_id = ?
             ORDER BY c.start_datetime, c.conference_id
             """, "Conference", "Start", "End", "Status", "Queue position"),
         OCCUPANCY("Conference Occupancy Report", """

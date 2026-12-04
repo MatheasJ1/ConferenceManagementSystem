@@ -8,7 +8,7 @@ public class DatabaseConnection {
 	private DatabaseConnection() {}
 
 	public static Connection getConnection() throws SQLException{
-		Connection connection = DriverManager.getConnection(DATABASE_URL);
+		Connection connection = DriverManager.getConnection(System.getProperty("conference.db.url", DATABASE_URL));
 		try {
 			try(Statement stmt = connection.createStatement()){
 				stmt.execute("PRAGMA foreign_keys = ON");

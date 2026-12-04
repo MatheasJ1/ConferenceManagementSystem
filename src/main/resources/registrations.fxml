@@ -78,7 +78,7 @@
                 <TableColumn fx:id="titleColumn" prefWidth="220.0" text="Conference" />
                 <TableColumn fx:id="startColumn" minWidth="0.0" prefWidth="150.0" text="%c.start" />
                   <TableColumn fx:id="locationColumn" prefWidth="140.0" text="%c.location" />
-                  <TableColumn fx:id="registeredColumn" prefWidth="150.0" text="%c.regiOn" />
+                  <TableColumn fx:id="registeredColumn" prefWidth="150.0" text="Registration ID" />
                   <TableColumn fx:id="statusColumn" prefWidth="130.0" text="Status" />
               </columns>
             </TableView>

@@ -32,7 +32,7 @@ CREATE TABLE conferences (
     end_datetime TEXT NOT NULL,
     location TEXT,
 
-    CHECK (end_datetime > start_datetime)
+    CHECK (julianday(end_datetime) > julianday(start_datetime))
 );
 
 CREATE TABLE registrations (
@@ -40,7 +40,7 @@ CREATE TABLE registrations (
     user_id INTEGER NOT NULL,
     conference_id INTEGER NOT NULL,
     status TEXT NOT NULL
-        CHECK (status IN ('CONFIRMED', 'WAITLISTED')),
+        CHECK (status IN ('CONFIRMED', 'WAITLISTED', 'CANCELLED')),
     wait_position INTEGER,
 
     FOREIGN KEY (user_id)
@@ -51,7 +51,6 @@ CREATE TABLE registrations (
         REFERENCES conferences(conference_id)
         ON DELETE RESTRICT,
 
-    UNIQUE (user_id, conference_id),
     UNIQUE (conference_id, wait_position),
 
     CHECK (
@@ -60,5 +59,10 @@ CREATE TABLE registrations (
         (status = 'WAITLISTED'
          AND wait_position IS NOT NULL
          AND wait_position > 0)
+        OR
+        (status = 'CANCELLED' AND wait_position IS NULL)
     )
 );
+CREATE UNIQUE INDEX IF NOT EXISTS one_active_registration_per_user
+ON registrations(user_id, conference_id)
+WHERE status IN ('CONFIRMED', 'WAITLISTED');

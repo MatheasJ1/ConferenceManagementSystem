@@ -7,12 +7,18 @@ import java.time.format.DateTimeFormatter;
 import com.entity.Conference;
 import com.entity.User;
 import com.view.ConferenceManagementApp;
+import com.service.ConferenceRegistrationService;
+import DAO.ConferenceDAO;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javafx.scene.control.Alert;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 
 public class ConferenceDetailsController {
+	private static final Logger LOGGER = Logger.getLogger(ConferenceDetailsController.class.getName());
 	private User currentUser;
 	private Conference currentConf;
 	@FXML
@@ -71,15 +77,34 @@ public class ConferenceDetailsController {
 
 	        locationLabel.setText(conference.getLocation());
 
-	        capacityLabel.setText(
-	            conference.getCapacity() + " participants");
+	        try {
+            int confirmed = new ConferenceDAO().countConfirmedRegistrations(conference.getConferenceId());
+            capacityLabel.setText(Math.max(0, conference.getCapacity() - confirmed)
+                    + " seats available / " + conference.getCapacity());
+            statusLabel.setText(confirmed + " confirmed");
+        } catch (SQLException e) {
+            LOGGER.log(Level.SEVERE, "Unable to load conference capacity.", e);
+            capacityLabel.setText(conference.getCapacity() + " total seats");
+            statusLabel.setText("Capacity unavailable");
+        }
 
 	        descriptionLabel.setText(conference.getDescription());
-
-	        statusLabel.setText("Not checked");
 	}
+	@FXML
 	public void register() {
-		
+        try {
+            String status = new ConferenceRegistrationService().register(
+                    currentUser.getUserId(), currentConf.getConferenceId());
+            String message = "Registration confirmed.";
+            if ("WAITLISTED".equals(status)) {
+                message = "You have been added to the waiting list.";
+            }
+            new Alert(Alert.AlertType.INFORMATION, message).showAndWait();
+            setDetails(currentUser, currentConf);
+        } catch (SQLException | RuntimeException e) {
+            LOGGER.log(Level.SEVERE, "Unable to register for conference.", e);
+            new Alert(Alert.AlertType.WARNING, e.getMessage()).showAndWait();
+        }
 	}
 	@FXML
 	public void myRegistrations()

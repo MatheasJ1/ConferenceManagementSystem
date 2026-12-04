@@ -25,8 +25,21 @@ class ConferenceDAOTest {
             assertEquals(uniqueTitle, loaded.getTitle());
 
             loaded.setTitle(uniqueTitle + " updated");
-            dao.updateConference(loaded);
-            assertEquals(uniqueTitle + " updated", dao.getConferenceById(id).getTitle());
+            loaded.setDescription("Updated description");
+            loaded.setCapacity(40);
+            loaded.setTimes(LocalDateTime.of(2027, 5, 2, 9, 0),
+                    LocalDateTime.of(2027, 5, 2, 17, 0));
+            loaded.setLocation("Room B");
+            assertTrue(dao.updateConference(loaded));
+
+            Conference updated = dao.getConferenceById(id);
+            assertNotNull(updated);
+            assertEquals(uniqueTitle + " updated", updated.getTitle());
+            assertEquals("Updated description", updated.getDescription());
+            assertEquals(40, updated.getCapacity());
+            assertEquals(LocalDateTime.of(2027, 5, 2, 9, 0), updated.getStartTime());
+            assertEquals(LocalDateTime.of(2027, 5, 2, 17, 0), updated.getEndTime());
+            assertEquals("Room B", updated.getLocation());
             final int createdId = id;
             assertTrue(dao.getAllConferences().stream().anyMatch(c -> c.getConferenceId() == createdId));
             assertTrue(dao.deleteConference(id));
@@ -44,5 +57,19 @@ class ConferenceDAOTest {
         assertThrows(IllegalArgumentException.class, () -> new Conference(0, "Invalid", "",
                 10, LocalDateTime.of(2027, 1, 1, 12, 0),
                 LocalDateTime.of(2027, 1, 1, 11, 0), "Room"));
+    }
+
+    @Test
+    void nonexistentConferenceReturnsNullAndCannotBeUpdatedOrDeleted() throws SQLException {
+        ConferenceDAO dao = new ConferenceDAO();
+        assertNull(dao.getConferenceById(0));
+
+        Conference conference = new Conference(0, "Nonexistent Conference",
+                "This conference does not exist", 10,
+                LocalDateTime.of(2027, 6, 1, 9, 0),
+                LocalDateTime.of(2027, 6, 1, 17, 0), "Room C");
+
+        assertFalse(dao.updateConference(conference));
+        assertFalse(dao.deleteConference(0));
     }
 }
