@@ -28,7 +28,7 @@ public class LoginController {
 	@FXML
 	public void login() throws SQLException, IOException {
 		String email = emailField.getText().trim();
-		String password = passwordField.getText().trim();
+		String password = passwordField.getText();
 		if(email.isEmpty() || password.isEmpty() ) {
 			messageLabel.setText("Please fill in all fields.");
 			return;

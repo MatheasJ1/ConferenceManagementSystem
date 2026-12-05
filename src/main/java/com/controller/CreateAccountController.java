@@ -58,6 +58,7 @@ public class CreateAccountController {
 		}
 		if(password.length() < 8) {
 			messageLabel.setText("Password must contain atleast 8 characters.");
+			return;
 		}
 		confirmAccountCreation(name,email,age,password);
 	}
