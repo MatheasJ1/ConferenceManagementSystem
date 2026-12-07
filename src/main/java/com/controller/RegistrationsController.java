@@ -8,6 +8,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.logging.Logger;
+import java.util.stream.Collectors;
 import java.util.logging.Level;
 
 import com.entity.Conference;
@@ -158,16 +159,23 @@ public class RegistrationsController {
 	}
 
 	private void applyStatusFilter() {
+
 	    String filter = statusFilter.getValue();
-	    List<Conference> filtered = new ArrayList<>();
-	    for (Conference conference : allRegisteredConferences) {
-	        Registration registration = registrationsByConference.get(conference.getConferenceId());
-	        if ("All Registrations".equals(filter) || (registration != null
-	                && filter.equalsIgnoreCase(registration.getStatus()))) {
-	            filtered.add(conference);
-	        }
-	    }
-	    registrationTable.setItems(FXCollections.observableArrayList(filtered));
+
+	    List<Conference> filtered = allRegisteredConferences.stream()
+	        .filter(conference -> {
+	            Registration registration = registrationsByConference
+	                .get(conference.getConferenceId());
+
+	            return "All Registrations".equals(filter)
+	                || (registration != null
+	                && filter.equalsIgnoreCase(registration.getStatus()));
+	        })
+	        .collect(Collectors.toList());
+
+	    registrationTable.setItems(
+	        FXCollections.observableArrayList(filtered)
+	    );
 	}
 
 	public void setUser(User user) throws SQLException {

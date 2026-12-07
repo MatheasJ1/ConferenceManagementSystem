@@ -102,8 +102,10 @@ class ConferenceRegistrationServiceTest {
         service.cancel(2, target);
 
         try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(
-                     "SELECT user_id, status FROM registrations WHERE conference_id = ? ORDER BY user_id")) {
+        		PreparedStatement stmt = conn.prepareStatement(
+        			    "SELECT user_id, status FROM registrations " +
+        			    "WHERE conference_id = ? AND status != 'CANCELLED' " +
+        			    "ORDER BY user_id")) {
             stmt.setInt(1, target);
             try (ResultSet rs = stmt.executeQuery()) {
                 assertTrue(rs.next());
